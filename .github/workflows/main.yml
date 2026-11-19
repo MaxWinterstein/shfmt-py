@@ -7,10 +7,29 @@ on:
   pull_request:
 
 jobs:
+  # Decides whether the package jobs below need to run at all; PRs that only
+  # touch dev-container tooling skip them. See .github/scripts/needs-code-ci.sh.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - id: filter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: .github/scripts/needs-code-ci.sh
+
   test:
     # Explicit name so the extra `runner` key doesn't leak into the check
     # names, which branch protection requires by name.
     name: test (${{ matrix.os }}, ${{ matrix.python }})
+    needs: [changes]
+    if: needs.changes.outputs.code == 'true'
     permissions:
       contents: read
     strategy:
@@ -45,6 +64,8 @@ jobs:
     # The pre-commit legs keep their original check names, which branch
     # protection requires by name.
     name: hook (${{ matrix.os }}${{ matrix.tool != 'pre-commit' && format(', {0}', matrix.tool) || '' }})
+    needs: [changes]
+    if: needs.changes.outputs.code == 'true'
     permissions:
       contents: read
     strategy:
@@ -107,3 +128,20 @@ jobs:
           git add -A
           git commit -qm formatted
           ${{ matrix.tool }} try-repo "$repo" shfmt --all-files
+
+  # The one check branch protection requires for this workflow. Skipped jobs
+  # count as passed, so a PR that skipped the package jobs can still merge,
+  # while a failed or cancelled one blocks it. Matrix check names never need
+  # to be listed in branch protection again.
+  main-ok:
+    if: always()
+    needs: [changes, test, hook]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Fail unless every needed job succeeded or was skipped
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "::error::needed jobs: ${{ toJSON(needs.*.result) }}"
+          exit 1
+      - run: echo "all needed jobs succeeded or were skipped"

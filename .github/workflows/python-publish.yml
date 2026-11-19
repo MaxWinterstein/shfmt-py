@@ -9,7 +9,26 @@ on:
     branches: [master]
 
 jobs:
+  # Decides whether the package jobs below need to run at all; PRs that only
+  # touch dev-container tooling skip them. See .github/scripts/needs-code-ci.sh.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - id: filter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: .github/scripts/needs-code-ci.sh
+
   build-wheels:
+    needs: [changes]
+    if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -67,6 +86,8 @@ jobs:
           if-no-files-found: error
 
   build-sdist:
+    needs: [changes]
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -98,6 +119,7 @@ jobs:
   # artifacts actually working, on the same platform they are tagged for.
   smoke-test-wheels:
     needs: [build-wheels]
+    # Skipped along with build-wheels; no explicit `if` needed.
     strategy:
       fail-fast: false
       matrix:
@@ -251,3 +273,20 @@ jobs:
       # 740 attestations, which it cannot do with an API token because there
       # is no identity to sign with.
       - uses: pypa/gh-action-pypi-publish@e9ccbe5a211ba3e8363f472cae362b56b104e796
+
+  # The one check branch protection requires for this workflow. Skipped jobs
+  # count as passed, so a PR that skipped the package jobs can still merge,
+  # while a failed or cancelled one blocks it. Matrix check names never need
+  # to be listed in branch protection again.
+  build-ok:
+    if: always()
+    needs: [changes, build-wheels, build-sdist, smoke-test-wheels, smoke-test-sdist]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Fail unless every needed job succeeded or was skipped
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: |
+          echo "::error::needed jobs: ${{ toJSON(needs.*.result) }}"
+          exit 1
+      - run: echo "all needed jobs succeeded or were skipped"
