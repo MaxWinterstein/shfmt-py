@@ -1,13 +1,13 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.10/uv-aarch64-unknown-linux-musl.tar.gz",
-      "checksum": "68174084FE40B6300361C5B2038066120DC62C92920C22A0F31F6FC74B066B57",
+      "id": "github_release/github.com/astral-sh/uv/0.13.11/uv-aarch64-unknown-linux-musl.tar.gz",
+      "checksum": "8DF6512348FEF63198C105F57BF413BB87B90ECEF431663E1AD838906BE38929",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/astral-sh/uv/0.13.10/uv-x86_64-unknown-linux-musl.tar.gz",
-      "checksum": "5597970380083A340B7983AF05A84824B4DB1C62B7059C796935B7FD6DC95FD2",
+      "id": "github_release/github.com/astral-sh/uv/0.13.11/uv-x86_64-unknown-linux-musl.tar.gz",
+      "checksum": "F6CDB8ACB566D9D6FA1A700EC4AD8DE35F2B6A3A8FE20D8F28774A1972CA694F",
       "algorithm": "sha256"
     },
     {
