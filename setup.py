@@ -24,7 +24,7 @@ darwin_arm64 = "b7c872db63553ccffc7253aba3ed7d4885a27d83f1ba567b1138c6315a5847e5
 windows_amd64_exe = "13629ce28442ca80b6b5a819f7574ab39e1c28c6e26734ca816c9714e04851df"
 windows_386_exe = "b6f171113e7359f44d5ffdc93a90b93a7d405aa8847129a6982e10fe4d356f1e"
 
-SHFMT_VERSION = "3.14.1"
+SHFMT_VERSION = "3.15.0"
 POSTFIX_SHA256 = {
     ("linux", "armv6hf"): (
         "linux_arm",
