@@ -16,15 +16,15 @@ from setuptools.command.bdist_wheel import bdist_wheel as orig_bdist_wheel
 from setuptools.command.build import build as orig_build
 from setuptools.command.install import install as orig_install
 
-linux_arm = "ede6c4adefeda196d963906daa7c1f20094e6def7a98bcb9f4c74079babf1eca"
-linux_arm64 = "5f2db09dae91fca848f7adbdd014632e921a383863a2ad7e0450ad3aba0c6489"
-linux_amd64 = "76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf"
-darwin_amd64 = "d33eee0da0f92835b3562e9767a05cee7e4eaeef47daa03bfd09da17b4b590a6"
-darwin_arm64 = "b7c872db63553ccffc7253aba3ed7d4885a27d83f1ba567b1138c6315a5847e5"
-windows_amd64_exe = "13629ce28442ca80b6b5a819f7574ab39e1c28c6e26734ca816c9714e04851df"
-windows_386_exe = "b6f171113e7359f44d5ffdc93a90b93a7d405aa8847129a6982e10fe4d356f1e"
+linux_arm = "ccdb74d8b1badfc56d15251999335f6597f8b8f550405d5f97fc37615947a1cf"
+linux_arm64 = "80d76b688845a088c186a33842ab92678de473535e8c4a52a8777d0c69bd435a"
+linux_amd64 = "f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41"
+darwin_amd64 = "443074cbeda9421d3733e33f2600f918f92a0e3386dfd012379a7c933f06e89d"
+darwin_arm64 = "f47c095e05b61181986ae2043ff5025b6b7232ac194a75f519ab3f8e364653a9"
+windows_amd64_exe = "78a8d36b2e43fb791f47e34a8185f0252da0111dba89f86bc66482d0815859a5"
+windows_386_exe = "709ffb287cd4ca76c1e807c3aa11b1c9845f95a20461ce3cb1389681311b3e29"
 
-SHFMT_VERSION = "3.14.1"
+SHFMT_VERSION = "3.15.0"
 POSTFIX_SHA256 = {
     ("linux", "armv6hf"): (
         "linux_arm",
