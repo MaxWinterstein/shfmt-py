@@ -27,7 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # update_aqua_checksums.yml refreshes AQUA_INSTALLER_SHA256 to match on
 # those PRs, since Renovate cannot compute it itself.
 # renovate: datasource=github-releases depName=aquaproj/aqua-installer
-ARG AQUA_INSTALLER_VERSION=v4.1.2
+ARG AQUA_INSTALLER_VERSION=v4.2.0
 ARG AQUA_INSTALLER_SHA256=644692ba00e9bb45906aa39370fb1f2b972046ba6801b2ae348b7380c40e6a4b
 # renovate: datasource=github-releases depName=aquaproj/aqua
 ARG AQUA_VERSION=v2.66.1
