@@ -11,13 +11,13 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.107.0/gh_2.107.0_linux_amd64.tar.gz",
-      "checksum": "3FF57EE1D323CF8CCB836F8FA4E59B9490AEC0EBF596478E90F2DDD796BBB270",
+      "id": "github_release/github.com/cli/cli/v2.108.0/gh_2.108.0_linux_amd64.tar.gz",
+      "checksum": "09E70FD99387E52BE0194131AAFBAC111D3404970CCC0A936F77654BBA5F691E",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/cli/cli/v2.107.0/gh_2.107.0_linux_arm64.tar.gz",
-      "checksum": "2AA49071B5CC4665AE6F3AF7D513F874FA9A648DAF0AA4107F0630444FFBCA1F",
+      "id": "github_release/github.com/cli/cli/v2.108.0/gh_2.108.0_linux_arm64.tar.gz",
+      "checksum": "46BB1B078DC84CE817B6A14DC1EEB3E1D7C7E6C16F61A84B73ED8A2F4466DF02",
       "algorithm": "sha256"
     },
     {
