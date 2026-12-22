@@ -30,7 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ARG AQUA_INSTALLER_VERSION=v4.2.1
 ARG AQUA_INSTALLER_SHA256=1f7d1aa992a4119ab3f36a06a9f04e128d8fd89569d8e98e5598971b4934df7c
 # renovate: datasource=github-releases depName=aquaproj/aqua
-ARG AQUA_VERSION=v2.66.2
+ARG AQUA_VERSION=v2.66.3
 # ARG, not ENV: the build steps below need it, but if it persisted into the
 # image every bare `aqua` call by the non-root runtime user would try to write
 # root-owned /opt/aqua instead of ~/.local/share/aquaproj-aqua.
